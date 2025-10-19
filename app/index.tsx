@@ -14,15 +14,14 @@ const diceImages: Record<number, ImageSourcePropType> = {
 };
 
 export default function Index() {
-  const [currentImage, setCurrentImage] =
-    useState(diceImages[1]);
+  const [currentImage, setCurrentImage] = useState(diceImages[1]);
   function RollAmount() {
     const amount = RollDice();
     setCurrentImage(diceImages[amount]);
   }
   return (
     <View style={styles.view}>
-      <Image source={currentImage} style={{ width: 80, height: 80 }} />
+      <Image source={currentImage} style={styles.image} />
 
       <Pressable style={styles.button} onPress={RollAmount}>
         <Text style={styles.button_text}>Roll!</Text>
@@ -39,14 +38,19 @@ const styles = StyleSheet.create({
     backgroundColor: "#eff1f5",
   },
   button: {
-    padding: 50,
+    padding: 10,
+    backgroundColor: "#bcc0cc",
   },
   button_text: {
-    color: "#7287fd",
+    color: "#4c4f69",
     fontSize: 40,
   },
-  roll: {
-    color: "#4c4f69",
-    fontSize: 30,
+  image: {
+    marginBottom: 50,
+    width: 80,
+    height: 80,
+    borderColor: "#000000",
+    borderStyle: "solid",
+    borderWidth: 2,
   },
 });
