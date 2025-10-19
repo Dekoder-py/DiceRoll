@@ -1,18 +1,29 @@
 import { Text, Pressable, View, StyleSheet } from "react-native";
+import { Image } from "expo-image";
 import RollDice from "./roll";
 import { useState } from "react";
+import { ImageSourcePropType } from "react-native";
+
+const diceImages: Record<number, ImageSourcePropType> = {
+  1: require("./assets/dice1.png"),
+  2: require("./assets/dice2.png"),
+  3: require("./assets/dice3.png"),
+  4: require("./assets/dice4.png"),
+  5: require("./assets/dice5.png"),
+  6: require("./assets/dice6.png"),
+};
 
 export default function Index() {
-  const [rolledAmount, setRolledAmount] = useState<Number | String>(
-    "Roll the Dice!",
-  );
+  const [currentImage, setCurrentImage] =
+    useState(diceImages[1]);
   function RollAmount() {
     const amount = RollDice();
-    setRolledAmount(amount);
+    setCurrentImage(diceImages[amount]);
   }
   return (
     <View style={styles.view}>
-      <Text style={styles.roll}>{String(rolledAmount)}</Text>
+      <Image source={currentImage} style={{ width: 80, height: 80 }} />
+
       <Pressable style={styles.button} onPress={RollAmount}>
         <Text style={styles.button_text}>Roll!</Text>
       </Pressable>
@@ -28,7 +39,7 @@ const styles = StyleSheet.create({
     backgroundColor: "#eff1f5",
   },
   button: {
-    padding: 50
+    padding: 50,
   },
   button_text: {
     color: "#7287fd",
