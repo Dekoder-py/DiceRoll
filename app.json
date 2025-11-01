@@ -10,7 +10,7 @@
     "newArchEnabled": true,
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "co.dekoderpy.DiceRoll",
+      "bundleIdentifier": "dev.codingcorner.DiceRoll",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
       }
